@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    
+    <title>The methods behind AI</title>
+    <style>
+        </style>
+    </head>
+    <body>
+     <p style="font-weight: bold; font-size: 2rem;"> Have you ever wondered how AI works? Let's explore the methods behind it!</p>
+     <p> When you enter a prompt to AI, you prompt gets broken down into tokens like shown below:</p>
+     <input id="box" oninput="out.innerText = box.value.trim().split(/\s+/).filter(Boolean).map(w => w + ': ' + Math.ceil(Math.random() * 100)).join('\n')">
+     <pre id="out"></pre>
+     <p> Let's say you asked how many paws does a cat have?</p>
+     <p> Now based on previous training, the model knows which words are associated together, in this example like (cat and paw). Then also based on its previous knowledge it knows the words (how many) usually prompts a number response</p>
+     <p> Now, the model uses these associations to generate a response based on the input prompt.</p>
+     <p> In the example above, the model would queue the words (cat, paw, and number) to then generate a response.</p>
+     <p> the output or the completion would be something like "A cat has 4 paws."</p>
+     <p> Thats how it looks on a trained model that already knows these associations, but what happens when the model encounters a new word or concept?, we'll explore that next!</p>
+     <p> Teaching an AI model is like teaching it to connect the dots, or to make an estimated guess where humans correct it when its wrong, help correct the 'model' below.</p>
+     <button id="pick-btn" type="button">Answer</button>
+     <button id="yes" type="button" style="background: green; color: white;">Yes</button>
+     <button id="no" type="button" style="background: red; color: white;">No</button>
+     <p> It's raining i'll probably need an <span id="pick-result"></span></p>
+     <script>
+          const words = ["umbrella", "popsicle", "jelly block sandwich"];
+        document.getElementById("pick-btn").addEventListener("click", () => {
+        document.getElementById("pick-result").textContent =
+        words[Math.floor(Math.random() * words.length)];
+     });
+    document.getElementById("yes").addEventListener("click", () => {
+      const current = document.getElementById("pick-result").textContent;
+      if (current) words.push(current);
+      document.getElementById("btn").click();
+     });
+     document.getElementById("no").addEventListener("click", () => {
+       const current = document.getElementById("pick-result").textContent;
+       if (words.filter((w) => w === current).length > 1) {
+        words.splice(words.indexOf(current), 1);
+      } else if (current) {
+        words.push(...["umbrella", "popsicle", "jelly block sandwich"].filter((w) => w !== current));
+    }
+    document.getElementById("btn").click();
+    });
+     </script>
+     <p> If you train it enough times the only answer you'll get will be the one you've taught it, in this case "umbrella".</p>
+     <p> After enough training, the model will have words associated in a net of sorts like a web, the more connections between relevant words, the more likely that word is present in its predictions.</p>
+     <p> Based on the words below, can you draw a connection? feel free to add why you connected the two words together.</p>
+     <div style="position:relative;width:400px;height:200px;border:1px solid #000">
+       <svg id="lines" width="400" height="200" style="position:absolute;pointer-events:none"></svg>
+       <button style="position:absolute;left:40px;top:30px" onclick="pick(this,60,40)">cat</button>
+       <button style="position:absolute;left:280px;top:30px" onclick="pick(this,300,40)">cow</button>
+       <button style="position:absolute;left:160px;top:140px" onclick="pick(this,180,150)">sheep</button>
+     </div>
+     <pre id="notes"></pre>
+
+     <script>
+       let first = null;
+      function pick(btn, x, y) {
+        if (!first) return first = { text: btn.textContent, x, y };
+        const note = prompt(first.text + " - " + btn.textContent) || "";
+        const line = document.createElementNS("http://w3.org", "line");
+        line.setAttribute("x1", first.x);
+        line.setAttribute("y1", first.y);
+        line.setAttribute("x2", x);
+        line.setAttribute("y2", y);
+       line.setAttribute("stroke", "black");
+       lines.appendChild(line);
+       notes.textContent += first.text + " - " + btn.textContent + ": " + note + "\n";
+       first = null;
+    }
+     </script>
+     <p> If you made enough connections, you might start to see patterns emerge.</p>
+     <p> Usually, the connections will be different between what the model is trained on. </p>
+     <p> For example if the model was trained with a farm focus in mind, the connections between sheep and cow would be stonger than the relation between sheep and cat.</p>
+     <p> This is where biases can emerge inside models, scroll through the models bellow to see the biases that are prevalent in the AI at your fingertips.</p>
+     <button onclick="i=(i+4)%5;v.textContent=a[i]">Prev</button>
+     <span id="v" style="display:inline-flex;align-items:center;justify-content:center;width:120px;height:220px;background:#2563eb;color:white;padding:12px;text-align:center;vertical-align:middle;font-size:14px;overflow-wrap:anywhere;overflow-y:auto">First slide</span>
+     <button onclick="i=(i+1)%5;v.textContent=a[i]">Next</button>
+     <script>
+       a = [
+         "Selection / sampling bias: Training data doesn't match the real world or leaves out key groups. A traffic model trained mostly on city streets can struggle in rural areas, or a voice tool trained on limited accents can miss others",
+         "Measurement bias: The metrics, sensors, or proxy labels used to train the model are flawed. Using healthcare spending as a proxy for medical need, for instance, can skew care toward people with better access or higher incomes",
+         "Algorithmic bias: Model architecture, objective functions, or optimization choices favor majority patterns or speed over fairness. That can leave smaller groups with noticeably worse accuracy in lending or screening tools.",
+         "Cognitive / confirmation bias: Human assumptions leak into labeling, feature choices, or feedback loops—and models double down on existing patterns. Reviewers scoring resumes differently or over-relying on historical approvals are classic examples.",
+         "Stereotype / societal bias: Models absorb and amplify cultural tropes or historical inequities present in their sources. Image or text generators may default to narrow gender or occupational roles unless actively audited."
+     ];
+     i = 0;
+    </script>
+    <p> Ok now to put your knowledge in motion!</p>
+    <p> Based on the image of the word graph below, what questions do you think this AI was asked?</p>
+    #add image here
+    <p> Click here to reveal the questions!</p>
+    <details>
+    <summary>Click to reveal answer</summary>
+    <p>Here is the hidden text.</p>
+    </details>
+    <p style="font-weight: bold; font-size: 1.5rem;"> AI in image detection</p>
+    <p> How do you see an image? Have you ever thought if artificial intelligence sees images the same way you do?</p>
+    <p> Pull the slider to find out!</p>
+    <p style="line-height: 0; color:  rgb(185, 16, 16); font-size: 4rem;">#
+    <span style="color:hsl(225, 73%, 57%);">#</span>
+    <span style="color: rgb(185, 16, 16);">#</span>
+    </p>
+    <p style="line-height: 0; color:  hsl(225, 73%, 57%); font-size: 4rem;">#
+    <span style="color: rgb(185, 16, 16);">#</span>
+    <span style="color: hsl(225, 73%, 57%);">#</span>
+    </p>
+
+
+    <input id="slider" type="range" min="0" max="2" value="0" step="1">
+
+      <div id="art">
+      <p style="line-height: 0; color: hsl(225, 73%, 57%); font-size: 4rem;">#
+        <span style="color: rgb(185, 16, 16);">#</span>
+        <span style="color: hsl(225, 73%, 57%);">#</span>
+      </p>
+      <p style="line-height: 0; color:  hsl(225, 73%, 57%); font-size: 4rem;">#
+      <span style="color: rgb(185, 16, 16);">#</span>
+      <span style="color: hsl(225, 73%, 57%);">#</span>
+      </p>
+      </div>
+
+      <script>
+        const frames = [
+          `<p style="line-height: 0; color:  rgb(185, 16, 16); font-size: 4rem;">#
+        <span style="color:hsl(225, 73%, 57%);">#</span>
+        <span style="color: rgb(185, 16, 16);">#</span>
+        </p>
+        <p style="line-height: 0; color:  hsl(225, 73%, 57%); font-size: 4rem;">#
+        <span style="color: rgb(185, 16, 16);">#</span>
+        <span style="color: hsl(225, 73%, 57%);">#</span>
+        </p>`,
+
+          `<p style="line-height: 0; color:  rgb(185, 16, 16); font-size: 4rem;">1
+        <span style="color: hsl(225, 73%, 57%);">0</span>
+        <span style="color: rgb(185, 16, 16);">1</span>
+        </p>
+        <p style="line-height: 0; color:  hsl(225, 73%, 57%); font-size: 4rem;">0
+        <span style="color:rgb(185, 16, 16);">1</span>
+        <span style="color: hsl(225, 73%, 57%);">0</span>
+        </p>`
+        ];
+
+        const slider = document.getElementById("slider");
+        const art = document.getElementById("art");
+
+        slider.addEventListener("input", () => {
+          art.innerHTML = frames[slider.value];
+        });
+      </script>
+      <p> As you can see, the AI processes images differently than humans do. an image is made up of pixels, each pixel a different colour and stored under a separate value, for the sake of demonstration, in this case blue is stored as zero, and red is stored as one.
+        This is also how AI detects image borders, shapes, and objects. The AI will detect the edges of an image by looking for changes in pixel values, and then it will use that information to identify the object in the image.
+      </p>
+      <p style="font-weight: bold; font-size: 1.5rem;"> Similarity search</p>
+      <p> Similarity search is a method used to find similar items in a dataset. This is done by comparing the features of the items in the dataset and finding the items that are most similar to the query item. This is often used in recommendation systems, where the goal is to find items that are similar to the items that the user has already interacted with.</p>
+      <p> Write what you think is common with the images below:</p>
+    </body>
+     </html>
